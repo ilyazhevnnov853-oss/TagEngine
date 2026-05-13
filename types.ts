@@ -1,4 +1,4 @@
-
+﻿
 export type TagStatus = 'draft' | 'active' | 'review' | 'approved' | 'archived' | 'reserved';
 
 export type BlockType = 'text' | 'number' | 'separator' | 'dictionary' | 'parent' | 'placeholder';
@@ -93,3 +93,4 @@ export interface AppState {
   isLoading: boolean;
   error: string | null;
 }
+

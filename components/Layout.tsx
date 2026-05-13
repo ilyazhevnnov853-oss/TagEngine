@@ -1,6 +1,6 @@
-import React, { useState, useRef } from 'react';
+﻿import React, { useState, useRef } from 'react';
 import { useStore } from '../store';
-import { LayoutDashboard, PenTool, Database, Tag as TagIcon, Settings, Menu, X, User as UserIcon, LogOut, FileUp, Download, Upload, HardDrive } from 'lucide-react';
+import { LayoutDashboard, FileText, Cpu, Briefcase, PenTool, Database, Tag as TagIcon, Settings, Menu, X, User as UserIcon, LogOut, FileUp, Download, Upload, HardDrive } from 'lucide-react';
 import { DictionaryItem } from '../types';
 import { toast } from 'sonner';
 
@@ -23,12 +23,14 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, onTabChange
   const csvInputRef = useRef<HTMLInputElement>(null);
   const backupInputRef = useRef<HTMLInputElement>(null);
 
-  const navItems = [
+    const navItems = [
     { id: 'dashboard', label: 'Статистика проекта', icon: LayoutDashboard },
-    { id: 'registry', label: 'Реестр тегов', icon: Database },
-    { id: 'builder', label: 'Конструктор шаблонов', icon: PenTool, roles: ['admin', 'hvac_engineer'] },
-    { id: 'generator', label: 'Создание тега', icon: TagIcon },
-    { id: 'dictionaries', label: 'Данные проекта', icon: Settings, roles: ['admin', 'hvac_engineer'] },
+    { id: 'registry', label: 'Управление тегами', icon: Database, roles: ['admin', 'hvac_engineer', 'automation_engineer'] },
+    { id: 'ventilation', label: 'Бланки и Чертежи', icon: FileText, roles: ['admin', 'hvac_engineer'] },
+    { id: 'automation', label: 'Подбор автоматики', icon: Cpu, roles: ['admin', 'automation_engineer'] },
+    { id: 'finance', label: 'Финансы и Документы', icon: Briefcase, roles: ['admin', 'manager'] },
+    { id: 'builder', label: 'Конструктор шаблонов', icon: PenTool, roles: ['admin', 'automation_engineer'] },
+    { id: 'dictionaries', label: 'Справочники', icon: Settings, roles: ['admin'] },
   ];
 
   const filteredNavItems = navItems.filter(item => 
@@ -45,7 +47,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, onTabChange
       link.download = `TagEngine_Backup_${new Date().toISOString().slice(0,10)}.json`;
       link.click();
       URL.revokeObjectURL(url);
-      toast.success("Бэкап успешно скачан");
+      toast.success("Р‘СЌРєР°Рї СѓСЃРїРµС€РЅРѕ СЃРєР°С‡Р°РЅ");
   };
 
   const handleRestore = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -57,9 +59,9 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, onTabChange
               const data = JSON.parse(event.target?.result as string);
               if (data.tags && data.templates) {
                   loadProjectData(data);
-                  toast.success("База данных успешно восстановлена.");
-              } else toast.error("Неверный формат файла бэкапа.");
-          } catch (err) { toast.error("Ошибка чтения файла."); }
+                  toast.success("Р‘Р°Р·Р° РґР°РЅРЅС‹С… СѓСЃРїРµС€РЅРѕ РІРѕСЃСЃС‚Р°РЅРѕРІР»РµРЅР°.");
+              } else toast.error("РќРµРІРµСЂРЅС‹Р№ С„РѕСЂРјР°С‚ С„Р°Р№Р»Р° Р±СЌРєР°РїР°.");
+          } catch (err) { toast.error("РћС€РёР±РєР° С‡С‚РµРЅРёСЏ С„Р°Р№Р»Р°."); }
       };
       reader.readAsText(file);
       e.target.value = '';
@@ -88,9 +90,9 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, onTabChange
           });
           if (newItems.length > 0) {
               importDictionaryItems(newItems);
-              toast.success(`Импортировано ${newItems.length} записей.`);
+              toast.success(`РРјРїРѕСЂС‚РёСЂРѕРІР°РЅРѕ ${newItems.length} Р·Р°РїРёСЃРµР№.`);
           } else {
-              toast.info("Новых записей не найдено.");
+              toast.info("РќРѕРІС‹С… Р·Р°РїРёСЃРµР№ РЅРµ РЅР°Р№РґРµРЅРѕ.");
           }
       };
       reader.readAsText(file);
@@ -102,7 +104,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, onTabChange
       {/* Sidebar for Desktop */}
       <aside className="hidden md:flex flex-col w-64 bg-slate-900 text-white shadow-xl z-20">
         <div className="p-6 border-b border-slate-700 flex items-center space-x-2">
-          <TagIcon className="w-8 h-8 text-[#339A2D]" />
+          <TagIcon className="w-8 h-8 text-green-600" />
           <span className="text-xl font-bold tracking-tight">TagEngine</span>
         </div>
         <nav className="flex-1 p-4 space-y-1">
@@ -112,7 +114,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, onTabChange
               onClick={() => onTabChange(item.id)}
               className={`flex items-center w-full px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
                 activeTab === item.id
-                  ? 'bg-[#339A2D] text-white'
+                  ? 'bg-green-700 text-white'
                   : 'text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
@@ -134,7 +136,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, onTabChange
                     {isMobileMenuOpen ? <X /> : <Menu />}
                 </button>
                 <div className="flex items-center space-x-2 ml-4">
-                    <TagIcon className="w-6 h-6 text-[#339A2D]" />
+                    <TagIcon className="w-6 h-6 text-green-600" />
                     <span className="font-bold text-slate-900">TagEngine</span>
                 </div>
               </div>
@@ -149,8 +151,8 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, onTabChange
                   <div className="relative">
                      <button
                         onClick={() => setIsToolsOpen(!isToolsOpen)}
-                        className="p-2 text-slate-400 hover:text-[#339A2D] hover:bg-[#339A2D]/10 rounded-full transition-colors flex items-center justify-center"
-                        title="Инструменты проекта"
+                        className="p-2 text-slate-400 hover:text-green-600 hover:bg-green-700/10 rounded-full transition-colors flex items-center justify-center"
+                        title="РРЅСЃС‚СЂСѓРјРµРЅС‚С‹ РїСЂРѕРµРєС‚Р°"
                      >
                         <HardDrive size={20} />
                      </button>
@@ -159,19 +161,19 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, onTabChange
                             <div className="fixed inset-0 z-10" onClick={() => setIsToolsOpen(false)}></div>
                             <div className="absolute right-0 mt-3 w-64 bg-white rounded-xl shadow-xl border border-slate-100 z-20 py-2 animate-in fade-in zoom-in-95 duration-200">
                                 <div className="px-4 py-2 border-b border-slate-50 mb-1">
-                                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Управление проектом</p>
+                                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">РЈРїСЂР°РІР»РµРЅРёРµ РїСЂРѕРµРєС‚РѕРј</p>
                                 </div>
                                 <button onClick={() => { csvInputRef.current?.click(); setIsToolsOpen(false); }} className="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-3 transition-colors">
-                                     <FileUp size={16} className="text-blue-500"/> 
-                                     <span>Импорт справочников (CSV)</span>
+                                     <FileUp size={16} className="text-green-500"/> 
+                                     <span>РРјРїРѕСЂС‚ СЃРїСЂР°РІРѕС‡РЅРёРєРѕРІ (CSV)</span>
                                 </button>
                                 <button onClick={() => { handleBackup(); setIsToolsOpen(false); }} className="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-3 transition-colors">
                                      <Download size={16} className="text-green-500"/> 
-                                     <span>Скачать Бэкап (JSON)</span>
+                                     <span>РЎРєР°С‡Р°С‚СЊ Р‘СЌРєР°Рї (JSON)</span>
                                 </button>
                                 <button onClick={() => { backupInputRef.current?.click(); setIsToolsOpen(false); }} className="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-3 transition-colors">
                                      <Upload size={16} className="text-orange-500"/> 
-                                     <span>Восстановить (JSON)</span>
+                                     <span>Р’РѕСЃСЃС‚Р°РЅРѕРІРёС‚СЊ (JSON)</span>
                                 </button>
                             </div>
                          </>
@@ -192,7 +194,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, onTabChange
                           <button 
                             onClick={logout}
                             className="ml-3 p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-colors"
-                            title="Выйти"
+                            title="Р’С‹Р№С‚Рё"
                           >
                               <LogOut size={20} />
                           </button>
@@ -212,7 +214,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, onTabChange
                     setIsMobileMenuOpen(false);
                   }}
                   className={`flex items-center w-full px-4 py-3 text-lg font-medium rounded-lg ${
-                    activeTab === item.id ? 'bg-[#339A2D] text-white' : 'text-slate-300'
+                    activeTab === item.id ? 'bg-green-700 text-white' : 'text-slate-300'
                   }`}
                 >
                   <item.icon className="w-6 h-6 mr-3" />
@@ -232,3 +234,4 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeTab, onTabChange
     </div>
   );
 };
+

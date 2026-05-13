@@ -32,7 +32,7 @@ export const Login: React.FC = () => {
         <div className="w-full max-w-md relative z-10 p-4">
             <div className="text-center mb-8">
                 <div className="inline-flex items-center justify-center p-4 bg-slate-800 rounded-2xl shadow-2xl border border-slate-700 mb-4">
-                    <Tag className="w-10 h-10 text-blue-500" />
+                    <Tag className="w-10 h-10 text-green-500" />
                 </div>
                 <h1 className="text-3xl font-bold text-white tracking-tight">TagEngine</h1>
             </div>
@@ -54,7 +54,7 @@ export const Login: React.FC = () => {
                                 placeholder="Email (например, admin@test.com)"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className="w-full bg-slate-900/50 border border-slate-600 text-white rounded-lg py-2.5 pl-10 pr-4 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all placeholder-slate-500"
+                                className="w-full bg-slate-900/50 border border-slate-600 text-white rounded-lg py-2.5 pl-10 pr-4 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-all placeholder-slate-500"
                             />
                         </div>
                         <div className="relative group">
@@ -64,7 +64,7 @@ export const Login: React.FC = () => {
                                 placeholder="Пароль"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="w-full bg-slate-900/50 border border-slate-600 text-white rounded-lg py-2.5 pl-10 pr-4 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all placeholder-slate-500"
+                                className="w-full bg-slate-900/50 border border-slate-600 text-white rounded-lg py-2.5 pl-10 pr-4 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-all placeholder-slate-500"
                             />
                         </div>
                         <div className="flex items-center">
@@ -73,7 +73,7 @@ export const Login: React.FC = () => {
                                 type="checkbox" 
                                 checked={rememberMe}
                                 onChange={(e) => setRememberMe(e.target.checked)}
-                                className="h-4 w-4 rounded border-slate-600 bg-slate-800 text-blue-600 focus:ring-blue-500 focus:ring-offset-slate-900" 
+                                className="h-4 w-4 rounded border-slate-600 bg-slate-800 text-green-600 focus:ring-green-500 focus:ring-offset-slate-900" 
                             />
                             <label htmlFor="remember-me" className="ml-2 block text-sm text-slate-400 select-none cursor-pointer">
                                 Запомнить меня
@@ -84,7 +84,7 @@ export const Login: React.FC = () => {
                     <Button 
                         type="submit" 
                         disabled={isLoading}
-                        className="w-full h-11 bg-blue-600 hover:bg-blue-500 text-white font-bold tracking-wide shadow-lg shadow-blue-900/20"
+                        className="w-full h-11 bg-green-700 hover:bg-green-600 text-white font-bold tracking-wide shadow-lg shadow-green-900/20"
                     >
                         {isLoading ? <Activity className="animate-spin" /> : 'Войти в систему'}
                     </Button>

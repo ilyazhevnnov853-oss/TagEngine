@@ -102,11 +102,11 @@ export const Dictionaries: React.FC = () => {
             <div className="w-64 border-r border-slate-200 bg-slate-50 flex flex-col">
                 <div className="p-4 border-b border-slate-200 flex justify-between items-center bg-white">
                     <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">КАТЕГОРИИ</h3>
-                    {isAdmin && <button onClick={() => setIsCreatingCategory(true)} className="text-[#339A2D] hover:bg-[#339A2D]/10 p-1 rounded transition-colors"><Plus size={16}/></button>}
+                    {isAdmin && <button onClick={() => setIsCreatingCategory(true)} className="text-green-600 hover:bg-green-700/10 p-1 rounded transition-colors"><Plus size={16}/></button>}
                 </div>
                 
                 {isCreatingCategory && (
-                    <div className="p-2 border-b border-slate-200 bg-[#339A2D]/10">
+                    <div className="p-2 border-b border-slate-200 bg-green-700/10">
                         <div className="flex gap-1">
                             <Input 
                                 autoFocus 
@@ -125,9 +125,9 @@ export const Dictionaries: React.FC = () => {
                         <button
                             key={cat}
                             onClick={() => setSelectedCategory(cat)}
-                            className={`w-full text-left px-3 py-2 text-sm rounded-md transition-all flex items-center gap-3 ${selectedCategory === cat ? 'bg-white text-[#339A2D] font-bold shadow-sm ring-1 ring-slate-200' : 'text-slate-600 hover:bg-slate-200/50'}`}
+                            className={`w-full text-left px-3 py-2 text-sm rounded-md transition-all flex items-center gap-3 ${selectedCategory === cat ? 'bg-white text-green-600 font-bold shadow-sm ring-1 ring-slate-200' : 'text-slate-600 hover:bg-slate-200/50'}`}
                         >
-                            <BookOpen size={16} className={selectedCategory === cat ? "text-[#339A2D]" : "text-slate-400 opacity-70"}/>
+                            <BookOpen size={16} className={selectedCategory === cat ? "text-green-600" : "text-slate-400 opacity-70"}/>
                             {cat.replace(/^Тип\s+/, '')}
                         </button>
                     ))}
@@ -139,7 +139,7 @@ export const Dictionaries: React.FC = () => {
                 {/* Header */}
                 <div className="p-6 border-b border-slate-200 flex justify-between items-center bg-white shrink-0">
                     <div className="flex items-center gap-3">
-                         <div className="p-2 rounded-lg bg-[#339A2D]/10 text-[#339A2D]">
+                         <div className="p-2 rounded-lg bg-green-700/10 text-green-600">
                             <BookOpen size={24}/>
                          </div>
                          <div>
@@ -210,7 +210,7 @@ export const Dictionaries: React.FC = () => {
                                             const isEditing = editingItemId === item.id;
                                             return (
                                                 <tr key={item.id} className="hover:bg-slate-50 transition-colors group">
-                                                    <td className="px-6 py-3 text-sm font-mono text-[#339A2D] font-bold">
+                                                    <td className="px-6 py-3 text-sm font-mono text-green-600 font-bold">
                                                         {isEditing ? (
                                                             <Input 
                                                                 value={editValues.code} 
@@ -252,7 +252,7 @@ export const Dictionaries: React.FC = () => {
                                                             ) : (
                                                                 <>
                                                                     {isProjectCode ? (
-                                                                            <button onClick={() => handleStartEdit(item)} className="text-[#339A2D] hover:text-[#267c21] p-1 rounded hover:bg-[#339A2D]/10"><PenLine size={16} /></button>
+                                                                            <button onClick={() => handleStartEdit(item)} className="text-green-600 hover:text-[#267c21] p-1 rounded hover:bg-green-700/10"><PenLine size={16} /></button>
                                                                     ) : (
                                                                             <button onClick={() => {
                                                                                 deleteDictionaryItem(item.id);

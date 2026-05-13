@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { Tag, TagStatus } from '../types';
 import { Button } from '../components/ui/Button';
 import { Select } from '../components/ui/Select';
+import { Generator } from './Generator'; // <-- Добавлен импорт Генератора
 import { 
     Search, Filter, Trash2, X, Copy, Download, 
     CheckSquare, Square, ChevronLeft, ChevronRight, ChevronDown, ChevronRight as ChevronIcon,
@@ -51,6 +52,7 @@ export const Registry: React.FC = () => {
   };
 
   // --- UI State ---
+  const [isCreating, setIsCreating] = useState(false); // <-- Состояние для переключения на создание тега
   const [searchTerm, setSearchTerm] = useState('');
   const [filterTemplate, setFilterTemplate] = useState('all');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -70,7 +72,7 @@ export const Registry: React.FC = () => {
   const [showHistory, setShowHistory] = useState(false);
 
   // Constants
-  const ITEMS_PER_PAGE = 50; // Increased for better tree viewing
+  const ITEMS_PER_PAGE = 50;
   const [page, setPage] = useState(1);
 
   // --- Actions ---
@@ -118,7 +120,7 @@ export const Registry: React.FC = () => {
       setSelectedTag(tag);
       setEditFormData({...tag.parts});
       setIsEditMode(true);
-      setShowNotes(true); // Auto-show notes when editing
+      setShowNotes(true); 
       setShowHistory(false);
   };
 
@@ -167,55 +169,6 @@ export const Registry: React.FC = () => {
       toast.success('Изменения сохранены');
   };
 
-    const handleClone = (original: Tag) => {
-      const template = templates.find(t => t.id === original.templateId);
-      if (!template) {
-          toast.error('Ошибка: Шаблон исходного тега не найден');
-          return;
-      }
-
-      let prefixForCounter = '';
-      const newParts = { ...original.parts };
-
-      for (const block of template.blocks) {
-          if (block.isAutoIncrement) break;
-          if (block.type === 'separator' || block.type === 'text' && !block.isSuffix) prefixForCounter += block.value;
-          else if (block.type === 'dictionary' || block.type === 'parent') prefixForCounter += (newParts[block.id] || '');
-      }
-
-      const numBlock = template.blocks.find(b => b.isAutoIncrement);
-      if (numBlock) {
-          const nextNum = getNextNumber(prefixForCounter, numBlock.padding || 3);
-          const numStr = nextNum.toString().padStart(numBlock.padding || 3, '0');
-          newParts[numBlock.id] = numStr;
-      }
-
-      const newFullTag = template.blocks.map(b => {
-          if (b.type === 'separator') return b.value;
-          if (b.type === 'text' && !b.isSuffix) return b.value;
-          return newParts[b.id] || '?';
-      }).join('');
-
-      const newTag: Tag = {
-          ...original,
-          id: crypto.randomUUID(),
-          fullTag: newFullTag,
-          parts: newParts,
-          status: 'draft',
-          parentId: original.parentId, // Clone keeps the same parent
-          createdAt: new Date().toISOString(),
-          history: [{ 
-              action: 'Клонирование', 
-              user: currentUser?.name || 'System', 
-              timestamp: new Date().toISOString(), 
-              details: `Клон тега ${original.fullTag}` 
-          }]
-      };
-
-      addTag(newTag);
-      toast.success(`Создан клон: ${newFullTag}`);
-  };
-
   const handleExportCSV = () => {
       const headers = ["ID", "Parent ID", "Full Tag", "Status", "Template", "Notes", "Created At"];
       const rows = tags.map(t => {
@@ -232,7 +185,6 @@ export const Registry: React.FC = () => {
 
   // --- Tree / List Data Processing ---
 
-  // 1. Basic Filtering
   const filteredBaseTags = useMemo(() => {
     return tags.filter(t => {
         const matchesTemplate = filterTemplate === 'all' || t.templateId === filterTemplate;
@@ -241,7 +193,6 @@ export const Registry: React.FC = () => {
     });
   }, [tags, filterTemplate, filterStatus]);
 
-  // 2. Search Logic (Switches to List Mode if active)
   const isSearchActive = searchTerm.length > 0;
   const displayTags = useMemo(() => {
       if (isSearchActive) {
@@ -253,7 +204,6 @@ export const Registry: React.FC = () => {
       return filteredBaseTags;
   }, [filteredBaseTags, searchTerm, isSearchActive]);
 
-  // 3. Tree Structure Construction
   const { roots, childrenMap } = useMemo(() => {
       const roots: Tag[] = [];
       const childrenMap: Record<string, Tag[]> = {};
@@ -261,17 +211,14 @@ export const Registry: React.FC = () => {
       const displayTagIds = new Set(displayTags.map(t => t.id));
 
       displayTags.forEach(tag => {
-          // If no parent, or parent doesn't exist in the current display list of tags, treat as root
           if (!tag.parentId || !displayTagIds.has(tag.parentId)) {
               roots.push(tag);
           } else {
-              // Otherwise, add to parent's children list
               if (!childrenMap[tag.parentId]) childrenMap[tag.parentId] = [];
               childrenMap[tag.parentId].push(tag);
           }
       });
       
-      // Sort: Folders (parents) first, then files
       const sorter = (a: Tag, b: Tag) => {
            const aHasChildren = !!childrenMap[a.id]?.length;
            const bHasChildren = !!childrenMap[b.id]?.length;
@@ -325,12 +272,10 @@ export const Registry: React.FC = () => {
                 <td className="px-2 py-2 whitespace-nowrap">
                     <div className="flex items-center h-full" style={{ paddingLeft: `${level * 24}px` }}>
                         
-                        {/* Tree Lines (Visual Aid) */}
                         {level > 0 && (
                             <div className="w-4 h-full border-l border-slate-200 absolute left-0" style={{ marginLeft: `${(level * 24) - 12}px` }}></div>
                         )}
 
-                        {/* Expander Button */}
                         <div className="w-6 h-6 flex items-center justify-center mr-1 shrink-0 relative z-10">
                             {hasChildren && viewMode === 'tree' && !isSearchActive ? (
                                 <button 
@@ -347,7 +292,6 @@ export const Registry: React.FC = () => {
                             )}
                         </div>
 
-                        {/* Icon */}
                         <div className={`mr-3 shrink-0 ${hasChildren ? 'text-indigo-500' : 'text-slate-400'}`}>
                             {hasChildren ? (
                                 isExpanded ? <FolderOpen size={18} fill="currentColor" fillOpacity={0.1} /> : <Folder size={18} fill="currentColor" fillOpacity={0.1} />
@@ -356,30 +300,25 @@ export const Registry: React.FC = () => {
                             )}
                         </div>
 
-                        {/* Tag Name */}
                         <div className="flex flex-col">
                             <span className={`font-mono font-bold text-sm ${isSelected ? 'text-blue-700' : 'text-slate-700'} ${hasChildren ? 'text-base' : ''}`}>
                                 {tag.fullTag}
                             </span>
-                            {/* Mobile/Compact view sub-info */}
                             <span className="text-[10px] text-slate-400 lg:hidden">{templateName}</span>
                         </div>
                     </div>
                 </td>
 
-                {/* Template (Hidden on small screens) */}
                 <td className="px-4 py-2 text-xs text-slate-500 hidden lg:table-cell whitespace-nowrap overflow-hidden text-ellipsis max-w-[150px]">
                     {templateName}
                 </td>
 
-                {/* Parent (Only in List Mode) */}
                 {viewMode === 'list' && (
                     <td className="px-4 py-2 text-xs text-slate-400 font-mono hidden md:table-cell">
                         {tag.parentId ? tags.find(t => t.id === tag.parentId)?.fullTag || '...' : '-'}
                     </td>
                 )}
 
-                {/* Status */}
                 <td className="px-4 py-2 whitespace-nowrap">
                     <span className={`px-2 py-0.5 inline-flex text-[10px] font-bold uppercase tracking-wide rounded-full border ${
                         tag.status === 'active' ? 'bg-green-50 text-green-700 border-green-200' :
@@ -392,7 +331,6 @@ export const Registry: React.FC = () => {
                     </span>
                 </td>
 
-                {/* Actions */}
                 <td className="px-4 py-2 text-right w-10">
                     <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                         <button onClick={(e) => { e.stopPropagation(); handleCopy(tag.fullTag); }} className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded" title="Копировать"><Copy size={14}/></button>
@@ -406,7 +344,6 @@ export const Registry: React.FC = () => {
                 </td>
             </tr>
             
-            {/* Recursive Children Render */}
             {isExpanded && viewMode === 'tree' && !isSearchActive && hasChildren && (
                 childrenMap[tag.id].map((child, idx, arr) => renderRow(child, level + 1, idx === arr.length - 1))
             )}
@@ -414,13 +351,30 @@ export const Registry: React.FC = () => {
       );
   };
 
-  // --- Main Render ---
-
   const tagsToRender = isSearchActive || viewMode === 'list' ? displayTags : roots;
   const totalItems = tagsToRender.length;
-  // In tree mode, pagination applies to roots. In list mode, to all items.
   const paginatedItems = tagsToRender.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
   const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+
+
+  // --- ВОТ ТОТ САМЫЙ БЛОК ДЛЯ ГЕНЕРАТОРА (ВНУТРИ ФУНКЦИИ) ---
+  if (isCreating) {
+      return (
+          <div className="h-full flex flex-col">
+              <button 
+                  onClick={() => setIsCreating(false)} 
+                  className="mb-4 text-sm text-slate-500 hover:text-blue-600 self-start flex items-center gap-1 font-medium transition-colors"
+              >
+                  ← Вернуться к реестру
+              </button>
+              <div className="flex-1 overflow-hidden">
+                  <Generator />
+              </div>
+          </div>
+      );
+  }
+  // ------------------------------------------------------------
+
 
   return (
     <div className="flex h-full gap-4 relative overflow-hidden">
@@ -443,7 +397,6 @@ export const Registry: React.FC = () => {
                 </div>
                 
                 <div className="flex gap-2 w-full xl:w-auto justify-end">
-                    {/* View Toggles */}
                     <div className="flex bg-slate-100 rounded-lg p-1 border border-slate-200">
                         <button 
                             onClick={() => setViewMode('tree')} 
@@ -478,10 +431,19 @@ export const Registry: React.FC = () => {
                     >
                         Экспорт CSV
                     </Button>
+
+                    {/* НОВАЯ КНОПКА СОЗДАНИЯ ТЕГА */}
+                    <Button 
+                        size="sm" 
+                        className="h-[34px]"
+                        onClick={() => setIsCreating(true)}
+                    >
+                        + Создать новый тег
+                    </Button>
+
                 </div>
              </div>
              
-             {/* Bulk Actions Bar */}
              {selectedIds.size > 0 && (
                  <div className="mt-3 bg-blue-50 border border-blue-100 p-2 rounded-lg flex items-center justify-between animate-in slide-in-from-top-2 fade-in">
                      <div className="flex items-center gap-2 px-2">
@@ -496,7 +458,7 @@ export const Registry: React.FC = () => {
              )}
          </div>
 
-         {/* Content Table Container - Full Height Scrollable */}
+         {/* Content Table Container */}
          <div className="flex-1 overflow-auto bg-slate-50/30 custom-scrollbar relative">
             <table className="min-w-full text-left border-collapse">
                 <thead className="bg-white sticky top-0 z-10 shadow-sm">
@@ -570,7 +532,6 @@ export const Registry: React.FC = () => {
       {/* Detail Slide Over */}
       {selectedTag && (
         <div className="w-[350px] flex-shrink-0 bg-white shadow-2xl border-l border-slate-200 flex flex-col transition-all z-30 animate-in slide-in-from-right duration-300">
-            {/* Header */}
             <div className={`p-5 border-b border-slate-200 flex justify-between items-start ${isEditMode ? 'bg-indigo-50' : 'bg-white'}`}>
                 <div>
                     <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
@@ -586,7 +547,6 @@ export const Registry: React.FC = () => {
             
             <div className="p-5 flex-1 overflow-y-auto space-y-6">
                 
-                {/* Parent Block */}
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
                     <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1">
                         <FolderTree size={12}/> Родительский узел
@@ -605,7 +565,6 @@ export const Registry: React.FC = () => {
                     )}
                 </div>
 
-                {/* Status Selector */}
                 <div>
                     <label className="text-xs font-bold text-slate-700 mb-1.5 block">Статус</label>
                     <Select 
@@ -630,7 +589,6 @@ export const Registry: React.FC = () => {
                     />
                 </div>
 
-                {/* Parts Form */}
                 <div>
                     <div className="flex items-center justify-between mb-2">
                         <label className="text-xs font-bold text-slate-700">Параметры тега</label>
@@ -681,7 +639,6 @@ export const Registry: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Notes */}
                 <div>
                     <button 
                         onClick={() => setShowNotes(!showNotes)}
@@ -701,7 +658,6 @@ export const Registry: React.FC = () => {
                     )}
                 </div>
 
-                {/* History */}
                 <div>
                     <button 
                         onClick={() => setShowHistory(!showHistory)}
@@ -724,7 +680,6 @@ export const Registry: React.FC = () => {
                 </div>
             </div>
 
-            {/* Footer Actions */}
             {canEditTag(selectedTag) && (
                 <div className="p-4 border-t border-slate-200 bg-slate-50 flex gap-2">
                     {isEditMode ? (

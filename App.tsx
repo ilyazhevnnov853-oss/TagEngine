@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { useStore, StoreProvider } from './store';
 import { Layout } from './components/Layout';
+import { VentilationDocs } from './pages/VentilationDocs';
+import { AutomationDashboard } from './pages/AutomationDashboard';
+import { FinanceDashboard } from './pages/FinanceDashboard';
 import { Dashboard } from './pages/Dashboard';
 import { Builder } from './pages/Builder';
 import { Generator } from './pages/Generator';
@@ -9,6 +12,29 @@ import { Dictionaries } from './pages/Dictionaries';
 import { Login } from './pages/Login';
 import { ProjectsDashboard } from './pages/ProjectsDashboard';
 import { Toaster } from 'sonner';
+
+const renderContent = () => {
+  switch (activeTab) {
+    case 'dashboard':
+      return <Dashboard />;
+    case 'registry':
+      return <Registry />;
+    // --- НОВЫЕ РАЗДЕЛЫ ТУТ ---
+    case 'ventilation':
+      return <VentilationDocs />;
+    case 'automation':
+      return <AutomationDashboard />;
+    case 'finance':
+      return <FinanceDashboard />;
+    // -----------------------
+    case 'builder':
+      return <Builder />;
+    case 'dictionaries':
+      return <Dictionaries />;
+    default:
+      return <Dashboard />;
+  }
+};
 
 const AppContent: React.FC = () => {
   const { currentUser, currentProjectId } = useStore();

@@ -84,7 +84,7 @@ export const ProjectsDashboard: React.FC = () => {
             {/* Header */}
             <header className="bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center shadow-sm">
                 <div className="flex items-center gap-3">
-                    <Tag className="w-8 h-8 text-[#339A2D]" />
+                    <Tag className="w-8 h-8 text-green-600" />
                     <h1 className="text-2xl font-bold text-slate-800 tracking-tight">TagEngine</h1>
                 </div>
                 <div className="flex items-center gap-4">
@@ -110,12 +110,12 @@ export const ProjectsDashboard: React.FC = () => {
                     {projects.map(proj => (
                         <div key={proj.id} className="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col group relative">
                             <div className="flex justify-between items-start mb-4">
-                                <div className="bg-[#339A2D]/10 text-[#339A2D] p-3 rounded-lg">
+                                <div className="bg-green-700/10 text-green-600 p-3 rounded-lg">
                                     <Folder size={24} />
                                 </div>
                                 {isAdmin && (
                                     <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                                        <button onClick={() => openEditModal(proj)} className="text-slate-400 hover:text-[#339A2D] p-1" title="Настройки проекта">
+                                        <button onClick={() => openEditModal(proj)} className="text-slate-400 hover:text-green-600 p-1" title="Настройки проекта">
                                             <Info size={20} />
                                         </button>
                                     </div>
@@ -128,7 +128,7 @@ export const ProjectsDashboard: React.FC = () => {
                                 <span className="text-xs text-slate-400">ID: {proj.id.slice(0,6)}</span>
                                 <button 
                                     onClick={() => setCurrentProject(proj.id)}
-                                    className="text-sm font-bold text-[#339A2D] hover:text-[#267c21] flex items-center gap-1"
+                                    className="text-sm font-bold text-green-600 hover:text-[#267c21] flex items-center gap-1"
                                 >
                                     Открыть <ArrowRight size={14}/>
                                 </button>
@@ -140,7 +140,7 @@ export const ProjectsDashboard: React.FC = () => {
                     {isAdmin && (
                         <button 
                             onClick={() => setCreateModalOpen(true)}
-                            className="border-2 border-dashed border-slate-300 rounded-xl p-6 flex flex-col items-center justify-center text-slate-400 hover:border-[#339A2D] hover:text-[#339A2D] transition-colors min-h-[200px]"
+                            className="border-2 border-dashed border-slate-300 rounded-xl p-6 flex flex-col items-center justify-center text-slate-400 hover:border-[#339A2D] hover:text-green-600 transition-colors min-h-[200px]"
                         >
                             <Plus size={32} className="mb-2"/>
                             <span className="font-medium">Создать проект</span>
@@ -198,7 +198,7 @@ export const ProjectsDashboard: React.FC = () => {
                 <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-50 p-4">
                     <div className="bg-white rounded-xl shadow-2xl p-6 w-full max-w-lg animate-in zoom-in-95 duration-200">
                         <h3 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-                            <Copy size={20} className="text-[#339A2D]"/>
+                            <Copy size={20} className="text-green-600"/>
                             Миграция конфигурации
                         </h3>
                         <p className="text-sm text-slate-500 mb-6">Копирование шаблонов и справочников из существующего проекта в новый.</p>
@@ -225,11 +225,11 @@ export const ProjectsDashboard: React.FC = () => {
                                 <span className="text-xs font-bold text-slate-500 uppercase mb-2 block">Что копировать?</span>
                                 <div className="flex gap-4">
                                     <label className="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
-                                        <input type="checkbox" checked={importOpts.templates} onChange={e => setImportOpts({...importOpts, templates: e.target.checked})} className="rounded border-slate-300 text-[#339A2D]"/>
+                                        <input type="checkbox" checked={importOpts.templates} onChange={e => setImportOpts({...importOpts, templates: e.target.checked})} className="rounded border-slate-300 text-green-600"/>
                                         Шаблоны и Переменные
                                     </label>
                                     <label className="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
-                                        <input type="checkbox" checked={importOpts.dictionaries} onChange={e => setImportOpts({...importOpts, dictionaries: e.target.checked})} className="rounded border-slate-300 text-[#339A2D]"/>
+                                        <input type="checkbox" checked={importOpts.dictionaries} onChange={e => setImportOpts({...importOpts, dictionaries: e.target.checked})} className="rounded border-slate-300 text-green-600"/>
                                         Справочники
                                     </label>
                                 </div>

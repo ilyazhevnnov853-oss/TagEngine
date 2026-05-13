@@ -83,7 +83,7 @@ const SortableBlock = ({
                 onClick={() => onBlockClick(block.id)}
                 className={`
                     relative h-24 min-w-[100px] px-6 rounded-2xl border-2 flex flex-col items-center justify-center cursor-pointer transition-all shadow-sm select-none bg-white
-                    ${block.type === 'placeholder' ? 'border-dashed border-blue-400 text-blue-500 bg-blue-50 animate-pulse' : 'border-slate-200 text-slate-800 hover:border-blue-400 hover:shadow-md'}
+                    ${block.type === 'placeholder' ? 'border-dashed border-blue-400 text-green-500 bg-blue-50 animate-pulse' : 'border-slate-200 text-slate-800 hover:border-blue-400 hover:shadow-md'}
                     ${isActive ? 'ring-4 ring-blue-100 border-blue-500 transform -translate-y-1' : ''}
                 `}
             >
@@ -92,7 +92,7 @@ const SortableBlock = ({
                 {block.type === 'separator' && <span className="font-mono text-4xl font-black text-slate-600">{block.value}</span>}
                 {block.type === 'text' && (
                     <div className="text-center">
-                        <span className={`text-lg font-bold ${block.isSuffix ? 'text-blue-600' : 'text-slate-900'}`}>{block.isSuffix ? '[A..Z]' : block.value}</span>
+                        <span className={`text-lg font-bold ${block.isSuffix ? 'text-green-600' : 'text-slate-900'}`}>{block.isSuffix ? '[A..Z]' : block.value}</span>
                         <span className="block text-[10px] uppercase text-slate-400 mt-1">{block.isSuffix ? 'Суффикс' : 'Текст'}</span>
                     </div>
                 )}
@@ -123,7 +123,7 @@ const SortableBlock = ({
             <div className="absolute top-0 bottom-0 -right-8 w-12 flex items-center justify-center z-0">
                 <button
                     onClick={(e) => { e.stopPropagation(); onAdd(index); }}
-                    className="w-8 h-8 rounded-full text-white flex items-center justify-center shadow-lg transform scale-0 group-hover:scale-100 transition-all duration-200 hover:rotate-90 bg-blue-600 hover:bg-blue-700"
+                    className="w-8 h-8 rounded-full text-white flex items-center justify-center shadow-lg transform scale-0 group-hover:scale-100 transition-all duration-200 hover:rotate-90 bg-green-700 hover:bg-blue-700"
                     title="Вставить блок"
                 >
                     <Plus size={18} />
@@ -292,7 +292,7 @@ export const Builder: React.FC<BuilderProps> = ({ onClose }) => {
                                 <button 
                                     key={sep}
                                     onClick={() => applyConfiguration({ type: 'separator', value: sep })}
-                                    className="h-10 border border-slate-200 rounded-md hover:bg-slate-100 hover:border-blue-400 hover:text-blue-600 font-mono text-lg font-bold flex items-center justify-center transition-all bg-white shadow-sm"
+                                    className="h-10 border border-slate-200 rounded-md hover:bg-slate-100 hover:border-blue-400 hover:text-green-600 font-mono text-lg font-bold flex items-center justify-center transition-all bg-white shadow-sm"
                                 >
                                     {sep}
                                 </button>
@@ -443,7 +443,7 @@ export const Builder: React.FC<BuilderProps> = ({ onClose }) => {
                     <input 
                         value={templateName} 
                         onChange={e => setTemplateName(e.target.value)} 
-                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all placeholder-transparent"
+                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm font-bold text-slate-800 focus:outline-none focus:border-green-500 focus:ring-4 focus:ring-blue-50 transition-all placeholder-transparent"
                         placeholder=""
                     />
                 </div>
@@ -452,13 +452,13 @@ export const Builder: React.FC<BuilderProps> = ({ onClose }) => {
                     <input 
                         value={templateDesc} 
                         onChange={e => setTemplateDesc(e.target.value)} 
-                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-600 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all placeholder-transparent"
+                        className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-600 focus:outline-none focus:border-green-500 focus:ring-4 focus:ring-blue-50 transition-all placeholder-transparent"
                         placeholder=""
                     />
                 </div>
                 <button 
                     onClick={handleSave}
-                    className="h-[42px] w-[42px] text-white rounded-lg flex items-center justify-center shadow-sm transition-colors flex-shrink-0 bg-blue-600 hover:bg-blue-700"
+                    className="h-[42px] w-[42px] text-white rounded-lg flex items-center justify-center shadow-sm transition-colors flex-shrink-0 bg-green-700 hover:bg-blue-700"
                     title="Сохранить"
                 >
                     <Save size={20} />
@@ -482,7 +482,7 @@ export const Builder: React.FC<BuilderProps> = ({ onClose }) => {
                         className="group flex flex-col items-center justify-center p-8 border-2 border-dashed rounded-2xl transition-all border-slate-300 hover:border-blue-500 hover:bg-blue-50/50"
                     >
                         <div className="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                            <Play className="text-blue-500 ml-1" size={32} />
+                            <Play className="text-green-500 ml-1" size={32} />
                         </div>
                         <h3 className="text-lg font-bold text-slate-700">Начать создание</h3>
                         <p className="text-sm text-slate-400">Нажмите, чтобы добавить первый блок</p>
